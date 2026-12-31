@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/colors.dart';
 import 'kit.dart';
+import 'night_scenes.dart';
 
 /// Draws one idea's scene on a 360 x 260 canvas whose background is already
 /// filled with the idea's category color.
@@ -18,8 +19,8 @@ Paint _s(Color c, double w) => Kit.stroke(c, w);
 RRect _rr(Rect r, double radius) =>
     RRect.fromRectAndRadius(r, Radius.circular(radius));
 
-/// The scene for each idea number. Ideas without a scene yet show only their
-/// background color.
+/// The scene for each idea number: 1 to 25 here in Class Day colors, and
+/// 26 to 100 in night_scenes.dart.
 const Map<int, Scene> scenes = {
   1: _openDoor,
   2: _lighthouse,
@@ -46,6 +47,7 @@ const Map<int, Scene> scenes = {
   23: _paperPlane,
   24: _balanceOfSuns,
   25: _lanternPath,
+  ...nightScenes,
 };
 
 // 1. Open door with morning light on the floor.

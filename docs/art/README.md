@@ -15,3 +15,7 @@ render the same.
 Picture rules: no woman or girl anywhere; people only where needed, as a man or
 a boy with no facial features. Ideas 1 to 25 show objects only, plus a hand in
 ideas 8, 12 and 25.
+
+## Pictures 26 to 100 (night colors)
+
+`contact-sheet-26-100.png` shows pictures 26 to 100, drawn in the calm night palette (`ArtPalette.night` in lib/art/kit.dart) as Abdu asked on Dec 31. Pictures 1 to 25 keep the Class Day colors. No people appear in these 75 pictures.

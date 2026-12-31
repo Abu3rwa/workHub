@@ -7,8 +7,8 @@ import 'package:teachhope/art/idea_picture.dart';
 import 'package:teachhope/art/scenes.dart';
 import 'package:teachhope/data/ideas.dart';
 
-/// How many pictures are drawn so far (Phase 3: ideas 1 to 25).
-const int drawnSoFar = 25;
+/// Every idea has a picture.
+const int drawnSoFar = 100;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
