@@ -18,7 +18,8 @@ if (hasReleaseKey) {
 
 android {
     namespace = "com.teachhope.app"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications and androidx.core 1.19 need Android 37 APIs.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
