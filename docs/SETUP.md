@@ -125,3 +125,21 @@ keytool -list -v -keystore teachhope-release.jks -alias teachhope
 ```
 
 The `SHA256:` line should match the one in the workflow log (ignoring colons and case).
+
+## 7. Copy releases to Google Drive (optional)
+
+The release workflow can copy the arm64 APK to a Drive folder named `TeachHope`. It uses rclone with the **drive.file** access, which lets it see and change only the files it made itself, never the rest of your Drive. Do not use a service account: it has no storage in a personal Drive.
+
+1. On a computer with a web browser, install rclone from https://rclone.org/downloads/.
+2. Run `rclone config` and answer:
+   - `n` for a new remote, and name it `gdrive` (the workflow uses this name).
+   - Storage: `drive` (Google Drive).
+   - client_id and client_secret: leave empty.
+   - scope: choose **drive.file** ("Access to files created by rclone only").
+   - service_account_file: leave empty.
+   - Edit advanced config: `n`. Use auto config: `y`. A browser opens: sign in and allow.
+   - Shared drive: `n`. Then `y` to keep the remote, and `q` to quit.
+3. Show the file with `rclone config file`, open it, and copy everything under `[gdrive]`, including that line.
+4. In GitHub, open the repository's **Settings > Secrets and variables > Actions**, choose **New repository secret**, name it `RCLONE_CONF`, and paste the text.
+
+If `RCLONE_CONF` is missing, the release still finishes; only the Drive copy is skipped. Treat the secret like a password: anyone with it can read and change the files rclone made in your Drive.

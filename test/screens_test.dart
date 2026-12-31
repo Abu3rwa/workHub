@@ -119,4 +119,28 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a tap on the widget idea opens that idea', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 860));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final (c, _) = await makeController();
+    await c.finishFirstRun();
+    (c.widget as FakeWidgetBridge).openRequest = 'idea:42';
+    await tester.pumpWidget(TeachHopeApp(controller: c));
+    await tester.pumpAndSettle();
+    expect(find.text('Exit ticket'), findsOneWidget);
+    expect(find.text('Read more'), findsOneWidget);
+  });
+
+  testWidgets('a tap on a widget class opens Today', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(400, 860));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final (c, _) = await makeController();
+    await c.finishFirstRun();
+    (c.widget as FakeWidgetBridge).openRequest = 'today';
+    await tester.pumpWidget(TeachHopeApp(controller: c));
+    await tester.pumpAndSettle();
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Literacy'), findsOneWidget);
+  });
 }

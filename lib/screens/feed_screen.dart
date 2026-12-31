@@ -178,27 +178,7 @@ class _FeedScreenState extends State<FeedScreen> {
     CategoryIdeas(:final category) => category.label,
   };
 
-  Future<void> _openToday() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(TeachHopeDesign.sheetRadius),
-        ),
-      ),
-      builder: (sheetContext) => AppScope(
-        controller: AppScope.read(context),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 24),
-            child: TodaySection(now: AppScope.read(context).now()),
-          ),
-        ),
-      ),
-    );
-  }
+  Future<void> _openToday() => showTodaySheet(context);
 
   @override
   Widget build(BuildContext context) {
@@ -268,6 +248,30 @@ class _FeedScreenState extends State<FeedScreen> {
       ],
     );
   }
+}
+
+/// Today's classes with their ticks, in a sheet.
+Future<void> showTodaySheet(BuildContext context) {
+  final app = AppScope.read(context);
+  return showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(TeachHopeDesign.sheetRadius),
+      ),
+    ),
+    builder: (sheetContext) => AppScope(
+      controller: app,
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: TodaySection(now: app.now()),
+        ),
+      ),
+    ),
+  );
 }
 
 /// A short Sun bar: the next class, today's count, and the filter.
@@ -437,7 +441,7 @@ class IdeaSlide extends StatelessWidget {
                               Text(
                                 idea.source,
                                 style: theme.bodySmall?.copyWith(
-                                  color: TeachHopeColors.mutedInk,
+                                  color: mutedText(context),
                                 ),
                               ),
                             ],
@@ -564,7 +568,7 @@ class SlideAction extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: TeachHopeColors.mutedInk,
+              color: mutedText(context),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -603,7 +607,7 @@ class TodaySection extends StatelessWidget {
                   done.label,
                   style: theme.bodySmall?.copyWith(
                     fontSize: 15,
-                    color: TeachHopeColors.mutedInk,
+                    color: mutedText(context),
                   ),
                 ),
             ],
@@ -620,7 +624,7 @@ class TodaySection extends StatelessWidget {
                   '${next.slot.start.format()}',
                   style: theme.bodySmall?.copyWith(
                     fontSize: 15,
-                    color: TeachHopeColors.mutedInk,
+                    color: mutedText(context),
                   ),
                 ),
               ),
@@ -666,8 +670,8 @@ class _TodayRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 58),
-          decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: TeachHopeColors.line)),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: lineColor(context))),
           ),
           child: Row(
             children: [
@@ -678,7 +682,7 @@ class _TodayRow extends StatelessWidget {
                   name,
                   style: theme.labelLarge?.copyWith(
                     fontSize: 18,
-                    color: done ? TeachHopeColors.mutedInk : null,
+                    color: done ? mutedText(context) : null,
                     decoration: done ? TextDecoration.lineThrough : null,
                   ),
                 ),
@@ -697,7 +701,7 @@ class _TodayRow extends StatelessWidget {
                 time,
                 style: theme.bodySmall?.copyWith(
                   fontSize: 16,
-                  color: TeachHopeColors.mutedInk,
+                  color: mutedText(context),
                 ),
               ),
             ],

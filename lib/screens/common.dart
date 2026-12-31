@@ -44,6 +44,9 @@ class RoundHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Headers are always a light color, so their text is always Ink, also
+    // in dark mode.
+    final theme = Theme.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color,
@@ -51,13 +54,37 @@ class RoundHeader extends StatelessWidget {
           bottom: Radius.circular(TeachHopeDesign.headerRadius),
         ),
       ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(padding: padding, child: child),
+      child: Theme(
+        data: theme.copyWith(
+          textTheme: theme.textTheme.apply(
+            bodyColor: TeachHopeColors.ink,
+            displayColor: TeachHopeColors.ink,
+          ),
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Padding(padding: padding, child: child),
+        ),
       ),
     );
   }
 }
+
+/// True when the app is showing its dark theme.
+bool isDark(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark;
+
+/// Quiet text (sources, times, labels) that stays readable in both themes.
+Color mutedText(BuildContext context) =>
+    isDark(context) ? TeachHopeColors.lavender : TeachHopeColors.mutedInk;
+
+/// The page color behind cards and bars.
+Color pageColor(BuildContext context) =>
+    isDark(context) ? TeachHopeColors.plumDeep : TeachHopeColors.white;
+
+/// Thin divider lines.
+Color lineColor(BuildContext context) =>
+    isDark(context) ? const Color(0xFF3A2C78) : TeachHopeColors.line;
 
 /// A round white button with a drawn icon, at least 48 x 48.
 class RoundIconButton extends StatelessWidget {
@@ -73,6 +100,7 @@ class RoundIconButton extends StatelessWidget {
   final THIcon icon;
   final String label;
   final VoidCallback onPressed;
+
   final Color background;
   final Color foreground;
 
@@ -104,15 +132,17 @@ class PillButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.background = TeachHopeColors.plum,
-    this.foreground = TeachHopeColors.white,
+    this.background,
+    this.foreground,
     this.height = 56,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final Color background;
-  final Color foreground;
+
+  /// Plum with white text in light mode, Sun with Ink text in dark mode.
+  final Color? background;
+  final Color? foreground;
   final double height;
 
   @override
@@ -121,8 +151,12 @@ class PillButton extends StatelessWidget {
       constraints: BoxConstraints(minHeight: height),
       child: FilledButton(
         style: FilledButton.styleFrom(
-          backgroundColor: background,
-          foregroundColor: foreground,
+          backgroundColor:
+              background ??
+              (isDark(context) ? TeachHopeColors.sun : TeachHopeColors.plum),
+          foregroundColor:
+              foreground ??
+              (isDark(context) ? TeachHopeColors.ink : TeachHopeColors.white),
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: const TextStyle(

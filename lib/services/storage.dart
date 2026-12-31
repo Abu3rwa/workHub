@@ -23,6 +23,9 @@ class Storage {
   /// The saved data, or the starting data on first run. If the saved JSON
   /// can't be read, it is kept under [unreadableKey] and the app starts fresh.
   Future<AppData> load() async {
+    // Another part of the app (a notification's "Mark done" or the home
+    // screen widget) may have saved since this copy was read.
+    await _prefs.reload();
     final raw = _prefs.getString(dataKey);
     if (raw == null) return AppData(timetable: startingTimetable());
     try {

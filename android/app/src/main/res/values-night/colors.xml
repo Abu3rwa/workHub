@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen widget, dark: Plum with Sun accents. -->
+    <color name="widget_bg">#1C0F49</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_muted">#D9CFFF</color>
+    <color name="widget_ring">#FFC22E</color>
+    <color name="widget_tick_on">#FFC22E</color>
+    <color name="widget_tick_mark">#1C0F49</color>
+    <color name="widget_idea_bg">#2B1A66</color>
+    <color name="widget_idea_text">#FFFFFF</color>
+</resources>

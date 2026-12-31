@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:teachhope/models/idea.dart';
 import 'package:teachhope/models/timetable.dart';
 import 'package:teachhope/services/app_controller.dart';
 import 'package:teachhope/services/home_widget.dart';
@@ -50,9 +51,19 @@ class FakeWidgetBridge extends HomeWidgetBridge {
 
   final List<String> sent = [];
 
+  /// What the next takeOpenRequest returns.
+  String? openRequest;
+
   @override
-  Future<void> update(Timetable timetable) async {
-    sent.add(encodeWeekForWidget(timetable));
+  Future<void> update(Timetable timetable, List<Idea> ideas) async {
+    sent.add(encodeForWidget(timetable, ideas));
+  }
+
+  @override
+  Future<String?> takeOpenRequest() async {
+    final r = openRequest;
+    openRequest = null;
+    return r;
   }
 }
 

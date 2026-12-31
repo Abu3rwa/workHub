@@ -156,12 +156,17 @@ class _EditClassScreenState extends State<EditClassScreen> {
                 const SizedBox(height: 20),
                 Text(
                   widget.existing == null ? 'Add class' : 'Edit class',
-                  style: theme.displaySmall,
+                  style: theme.displaySmall?.copyWith(
+                    color: TeachHopeColors.ink,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   '${weekdayName(widget.weekday)}, period ${widget.period}',
-                  style: theme.labelLarge?.copyWith(fontSize: 18),
+                  style: theme.labelLarge?.copyWith(
+                    fontSize: 18,
+                    color: TeachHopeColors.ink,
+                  ),
                 ),
               ],
             ),

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Your class on now, or the next one</string>
+    <string name="widget_medium_description">Next class and today\'s ticks</string>
+    <string name="widget_large_description">Next class, today\'s ticks and an idea</string>
 </resources>

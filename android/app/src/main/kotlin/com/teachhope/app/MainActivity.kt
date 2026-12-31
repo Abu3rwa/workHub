@@ -4,14 +4,31 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-/** Opens the system settings pages that "Check reminders" points to. */
+/**
+ * Opens the system settings pages that "Check reminders" points to, and
+ * passes the home screen widget's data and taps between Android and Flutter.
+ */
 class MainActivity : FlutterActivity() {
+    /** What a tap on the home screen widget asked to open ("today", "idea:12"). */
+    private var openRequest: String? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        openRequest = intent?.getStringExtra(WidgetLogic.EXTRA_OPEN)
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(WidgetLogic.EXTRA_OPEN)?.let { openRequest = it }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.teachhope.app/system")
@@ -44,8 +61,12 @@ class MainActivity : FlutterActivity() {
                         result.success(null)
                     }
                     "updateWidget" -> {
-                        NextClassWidget.save(applicationContext, call.arguments as? String ?: "")
+                        WidgetLogic.save(applicationContext, call.arguments as? String ?: "")
                         result.success(null)
+                    }
+                    "takeOpenRequest" -> {
+                        result.success(openRequest)
+                        openRequest = null
                     }
                     else -> result.notImplemented()
                 }

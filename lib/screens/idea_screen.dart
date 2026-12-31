@@ -67,9 +67,7 @@ class IdeaScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   idea.category.label,
-                  style: theme.bodySmall?.copyWith(
-                    color: TeachHopeColors.mutedInk,
-                  ),
+                  style: theme.bodySmall?.copyWith(color: mutedText(context)),
                 ),
               ],
             ),
@@ -86,13 +84,22 @@ class IdeaScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Why it works', style: theme.titleLarge),
+                Text(
+                  'Why it works',
+                  style: theme.titleLarge?.copyWith(color: TeachHopeColors.ink),
+                ),
                 const SizedBox(height: 12),
-                Text(idea.why, style: theme.bodyLarge),
+                Text(
+                  idea.why,
+                  style: theme.bodyLarge?.copyWith(color: TeachHopeColors.ink),
+                ),
                 const SizedBox(height: 14),
                 Text(
                   idea.source,
-                  style: theme.bodySmall?.copyWith(fontSize: 15),
+                  style: theme.bodySmall?.copyWith(
+                    fontSize: 15,
+                    color: TeachHopeColors.ink,
+                  ),
                 ),
               ],
             ),
@@ -119,7 +126,7 @@ class IdeaScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: theme.bodySmall?.copyWith(
                         fontSize: 15,
-                        color: TeachHopeColors.mutedInk,
+                        color: mutedText(context),
                       ),
                     ),
                   ),
@@ -143,6 +150,10 @@ class PassageView extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     final body = theme.bodyLarge?.copyWith(fontSize: 18, height: 1.55);
     final words = keyWords(source);
+    // On the dark page the key word gets solid Sun, so Ink text stays clear.
+    final keyBackground = isDark(context)
+        ? TeachHopeColors.sun
+        : const Color(0x66FFC22E);
     return Padding(
       padding: const EdgeInsets.fromLTRB(22, 28, 22, 0),
       child: Column(
@@ -184,10 +195,10 @@ class PassageView extends StatelessWidget {
                     text: part.text,
                     style: switch (part.mark) {
                       PassageMark.plain => null,
-                      PassageMark.keyWord => const TextStyle(
+                      PassageMark.keyWord => TextStyle(
                         fontWeight: FontWeight.w600,
                         color: TeachHopeColors.ink,
-                        backgroundColor: Color(0x66FFC22E),
+                        backgroundColor: keyBackground,
                       ),
                       PassageMark.mainIdea => const TextStyle(
                         fontWeight: FontWeight.w600,
@@ -202,9 +213,9 @@ class PassageView extends StatelessWidget {
           const SizedBox(height: 14),
           Row(
             children: [
-              _key(theme, const Color(0x66FFC22E), 'Key word'),
+              _key(context, keyBackground, 'Key word'),
               const SizedBox(width: 16),
-              _key(theme, TeachHopeColors.lavender, 'Main idea'),
+              _key(context, TeachHopeColors.lavender, 'Main idea'),
             ],
           ),
         ],
@@ -212,7 +223,7 @@ class PassageView extends StatelessWidget {
     );
   }
 
-  Widget _key(TextTheme theme, Color color, String label) => Row(
+  Widget _key(BuildContext context, Color color, String label) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
       Container(
@@ -226,7 +237,8 @@ class PassageView extends StatelessWidget {
       const SizedBox(width: 6),
       Text(
         label,
-        style: theme.bodySmall?.copyWith(color: TeachHopeColors.mutedInk),
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: mutedText(context)),
       ),
     ],
   );

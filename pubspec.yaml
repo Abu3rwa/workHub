@@ -1,7 +1,7 @@
 name: teachhope
 description: "TeachHope: an offline teaching-ideas feed, timetable and class reminders for one teacher."
 publish_to: 'none'
-version: 0.3.0+3
+version: 1.0.0+4
 
 environment:
   sdk: ^3.14.4

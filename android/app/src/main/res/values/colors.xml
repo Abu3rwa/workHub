@@ -4,4 +4,14 @@
     <color name="sun">#FFC22E</color>
     <color name="plum">#2B1A66</color>
     <color name="plum_deep">#1C0F49</color>
+
+    <!-- Home screen widget, light. -->
+    <color name="widget_bg">#FFC22E</color>
+    <color name="widget_text">#21143F</color>
+    <color name="widget_muted">#4A3A6E</color>
+    <color name="widget_ring">#2B1A66</color>
+    <color name="widget_tick_on">#2B1A66</color>
+    <color name="widget_tick_mark">#FFC22E</color>
+    <color name="widget_idea_bg">#2B1A66</color>
+    <color name="widget_idea_text">#FFFFFF</color>
 </resources>

@@ -71,11 +71,16 @@ class AppController extends ChangeNotifier {
   Future<void> _save({bool remindersChanged = false}) async {
     notifyListeners();
     await storage.save(_data);
-    if (remindersChanged) await _rebuildReminders();
+    if (remindersChanged) {
+      await _rebuildReminders();
+    } else {
+      // Ticks and other changes: the widget redraws from the saved data.
+      await widget.update(_data.timetable, feedIdeas);
+    }
   }
 
   Future<void> _rebuildReminders() async {
-    await widget.update(_data.timetable);
+    await widget.update(_data.timetable, feedIdeas);
     try {
       await reminders.rebuild(
         _data.timetable,

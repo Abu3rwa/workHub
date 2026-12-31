@@ -269,7 +269,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 4),
-                        child: Text('Timetable', style: theme.displaySmall),
+                        child: Text(
+                          'Timetable',
+                          style: theme.displaySmall?.copyWith(
+                            color: TeachHopeColors.ink,
+                          ),
+                        ),
                       ),
                     ),
                     RoundIconButton(
@@ -285,7 +290,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     child: Text(
                       'Reminders paused until '
                       '${dayAndDate(parseDateKey(app.data.settings.pausedUntil!))}',
-                      style: theme.labelLarge,
+                      style: theme.labelLarge?.copyWith(
+                        color: TeachHopeColors.ink,
+                      ),
                     ),
                   ),
                 const SizedBox(height: 20),
@@ -395,8 +402,12 @@ class _PeriodRow extends StatelessWidget {
     final start = s?.start ?? bell.start, end = s?.end ?? bell.end;
     final time = '${start.format()} – ${end.format()}';
     final color = s == null
-        ? TeachHopeColors.white
+        ? pageColor(context)
         : TeachHopeColors.forSubject(s.name);
+    // Subject rows are light colors, so their text is Ink in both themes.
+    final ink = s == null
+        ? Theme.of(context).colorScheme.onSurface
+        : TeachHopeColors.ink;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Semantics(
@@ -410,7 +421,7 @@ class _PeriodRow extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(TeachHopeDesign.rowRadius),
             side: s == null
-                ? const BorderSide(color: TeachHopeColors.line)
+                ? BorderSide(color: lineColor(context))
                 : BorderSide.none,
           ),
           child: InkWell(
@@ -432,6 +443,7 @@ class _PeriodRow extends StatelessWidget {
                         style: theme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w800,
                           fontSize: 26,
+                          color: ink,
                         ),
                       ),
                     ),
@@ -442,11 +454,17 @@ class _PeriodRow extends StatelessWidget {
                         children: [
                           Text(
                             s?.name ?? 'Free',
-                            style: theme.labelLarge?.copyWith(fontSize: 18),
+                            style: theme.labelLarge?.copyWith(
+                              fontSize: 18,
+                              color: ink,
+                            ),
                           ),
                           Text(
                             time,
-                            style: theme.bodySmall?.copyWith(fontSize: 15),
+                            style: theme.bodySmall?.copyWith(
+                              fontSize: 15,
+                              color: ink,
+                            ),
                           ),
                         ],
                       ),
@@ -454,7 +472,7 @@ class _PeriodRow extends StatelessWidget {
                     THIconView(
                       s == null ? THIcon.plus : THIcon.pencil,
                       size: 20,
-                      color: TeachHopeColors.ink,
+                      color: ink,
                     ),
                   ],
                 ),
@@ -529,7 +547,12 @@ class _BellTimesScreenState extends State<BellTimesScreen> {
                   onPressed: () => Navigator.pop(context),
                 ),
                 const SizedBox(height: 20),
-                Text('Bell times', style: theme.displaySmall),
+                Text(
+                  'Bell times',
+                  style: theme.displaySmall?.copyWith(
+                    color: TeachHopeColors.ink,
+                  ),
+                ),
               ],
             ),
           ),

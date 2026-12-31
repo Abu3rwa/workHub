@@ -64,7 +64,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
-      contents: read
+      contents: write
     steps:
       - name: Check signing secrets
         env:
@@ -158,6 +158,50 @@ jobs:
           name: TeachHope-debug-symbols
           path: build/symbols/
           if-no-files-found: warn
+
+      - name: Size check (goal under 12 MB)
+        run: |
+          version="$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
+          bytes="$(stat -c %s "dist/TeachHope-$version-arm64.apk")"
+          echo "arm64 APK: $bytes bytes"
+          if [ "$bytes" -gt 12582912 ]; then
+            echo "::warning title=APK over 12 MB::The arm64 APK is $bytes bytes. Run flutter build apk --analyze-size --target-platform android-arm64 to see what takes the space."
+          fi
+
+      - name: GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.apk dist/SHA256SUMS.txt \
+            --title "TeachHope $GITHUB_REF_NAME" \
+            --notes "Signed release APKs. Most phones need the arm64 file. SHA-256 sums are in SHA256SUMS.txt."
+
+      # Copies the arm64 APK to a Drive folder named TeachHope. Uses rclone
+      # with the limited drive.file access (docs/SETUP.md, part 7). If the
+      # secret is missing, the release still finishes without a Drive copy.
+      - name: Copy to Google Drive
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          if [ -z "$RCLONE_CONF" ]; then
+            echo "::notice title=No Drive copy::RCLONE_CONF is not set, so the APK was not copied to Drive. The release itself is done."
+            exit 0
+          fi
+          sudo apt-get update -q && sudo apt-get install -y -q rclone
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          version="$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
+          file="TeachHope-$version-arm64.apk"
+          rclone copy "dist/$file" gdrive:TeachHope
+          local_size="$(stat -c %s "dist/$file")"
+          drive_size="$(rclone lsjson gdrive:TeachHope/"$file" | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["Size"])')"
+          echo "Local $local_size bytes, Drive $drive_size bytes"
+          if [ "$local_size" != "$drive_size" ]; then
+            echo "::error::The Drive copy is $drive_size bytes, not $local_size."
+            exit 1
+          fi
+          rm -f ~/.config/rclone/rclone.conf
 
       - name: Remove the release key
         if: always()

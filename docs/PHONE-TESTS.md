@@ -24,6 +24,9 @@ The tests check the logic. These need the real app on an Android phone.
 ## Phase 7
 14. The app icon on the home screen is the plum book with the coral sun on yellow, also as a round or themed icon.
 15. Opening the app shows the yellow splash with the book and sun, then the feed.
-16. Add the "TeachHope next class" widget: it shows the class on now or next, and changes by itself when a class starts or ends.
-17. Tapping the widget opens the app. Editing a class in the app updates the widget.
+16. Add both widgets ("TeachHope today" and "TeachHope today and an idea"): they show the class on now or next and today's classes, and change by themselves when a class starts or ends.
+17. Tap a tick on the widget: the class is ticked without the app opening, and the app shows the same tick when opened. Tick in the app: the widget shows it too.
+18b. Tap a class on the widget: the app opens on Today. Tap the idea on the large widget: that idea opens.
+18c. On Friday or Saturday the widget shows an idea and its finding instead of classes.
+18d. Dark mode: the widget turns plum with yellow ticks.
 18. Swipe up through the feed: one idea per screen, a quote after every 20 ideas. "Read the passage" opens the reading with highlights.

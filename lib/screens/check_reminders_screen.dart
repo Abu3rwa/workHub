@@ -61,7 +61,12 @@ class _CheckRemindersScreenState extends State<CheckRemindersScreen>
                   onPressed: () => Navigator.pop(context),
                 ),
                 const SizedBox(height: 20),
-                Text('Check reminders', style: theme.displaySmall),
+                Text(
+                  'Check reminders',
+                  style: theme.displaySmall?.copyWith(
+                    color: TeachHopeColors.ink,
+                  ),
+                ),
               ],
             ),
           ),
@@ -131,8 +136,8 @@ class _CheckRow extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: TeachHopeColors.line)),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: lineColor(context))),
       ),
       child: Row(
         children: [
