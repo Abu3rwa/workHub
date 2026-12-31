@@ -1,0 +1,33 @@
+name: teachhope
+description: "TeachHope: an offline teaching-ideas feed, timetable and class reminders for one teacher."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Gabarito
+      fonts:
+        - asset: assets/fonts/Gabarito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Gabarito-ExtraBold.ttf
+          weight: 800
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Figtree-SemiBold.ttf
+          weight: 600
