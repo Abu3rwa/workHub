@@ -20,7 +20,7 @@ void main() {
     await tester.tap(find.text('Not now'));
     await tester.pumpAndSettle();
     expect(reminders.permissionAsked, isFalse);
-    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Today 0/4'), findsOneWidget);
     expect(find.text('Feed'), findsOneWidget);
     expect(find.text('Timetable'), findsOneWidget);
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));

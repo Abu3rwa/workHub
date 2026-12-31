@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../art/idea_picture.dart';
+import '../art/kit.dart';
 import '../data/ideas.dart';
 import '../data/quotes.dart';
 import '../models/idea.dart';
@@ -62,7 +63,8 @@ FeedEntry feedEntryAt(List<Idea> order, int start, int index) {
   return FeedEntry.idea(order[i], i);
 }
 
-/// The home screen: next class, today's ticks, then the idea feed.
+/// The home screen: a short next-class bar, then one idea per screen.
+/// Swipe up for the next idea, like a short-video feed.
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});
 
@@ -73,7 +75,9 @@ class FeedScreen extends StatefulWidget {
 class _FeedScreenState extends State<FeedScreen> {
   FeedFilter _filter = const AllIdeas();
   Timer? _tick;
-  final Map<int, GlobalKey> _visible = {};
+  PageController _pages = PageController();
+  int _start = 0;
+  bool _startRead = false;
 
   @override
   void initState() {
@@ -85,8 +89,19 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_startRead) {
+      _startRead = true;
+      _start = AppScope.read(context).data.settings.lastPage
+          .clamp(0, ideas.length - 1);
+    }
+  }
+
+  @override
   void dispose() {
     _tick?.cancel();
+    _pages.dispose();
     super.dispose();
   }
 
@@ -106,28 +121,47 @@ class _FeedScreenState extends State<FeedScreen> {
     };
   }
 
+  void _setFilter(FeedFilter filter) {
+    final old = _pages;
+    setState(() {
+      if (filter is AllIdeas) {
+        _start = AppScope.read(context).data.settings.lastPage
+            .clamp(0, ideas.length - 1);
+      }
+      _filter = filter;
+      _pages = PageController();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+  }
+
   Future<void> _chooseFilter() async {
     final picked = await showModalBottomSheet<FeedFilter>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(TeachHopeDesign.sheetRadius),
         ),
       ),
       builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            _filterRow(context, 'All ideas', const AllIdeas()),
-            _filterRow(context, 'Saved', const SavedIdeas()),
-            for (final c in IdeaCategory.values)
-              _filterRow(context, c.label, CategoryIdeas(c)),
-          ],
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.7,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              _filterRow(context, 'All ideas', const AllIdeas()),
+              _filterRow(context, 'Saved', const SavedIdeas()),
+              for (final c in IdeaCategory.values)
+                _filterRow(context, c.label, CategoryIdeas(c)),
+            ],
+          ),
         ),
       ),
     );
-    if (picked != null && mounted) setState(() => _filter = picked);
+    if (picked != null && mounted) _setFilter(picked);
   }
 
   Widget _filterRow(BuildContext context, String label, FeedFilter f) {
@@ -144,22 +178,26 @@ class _FeedScreenState extends State<FeedScreen> {
     CategoryIdeas(:final category) => category.label,
   };
 
-  /// Remembers the top idea on screen, so the feed opens there next time.
-  void _rememberPosition() {
-    if (_filter is! AllIdeas) return;
-    int? best;
-    double bestTop = double.infinity;
-    for (final entry in _visible.entries) {
-      final box = entry.value.currentContext?.findRenderObject() as RenderBox?;
-      if (box == null || !box.attached) continue;
-      final top = box.localToGlobal(Offset.zero).dy;
-      final bottom = top + box.size.height;
-      if (bottom > 120 && top < bestTop) {
-        bestTop = top;
-        best = entry.key;
-      }
-    }
-    if (best != null) AppScope.read(context).setLastPage(best);
+  Future<void> _openToday() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(TeachHopeDesign.sheetRadius),
+        ),
+      ),
+      builder: (sheetContext) => AppScope(
+        controller: AppScope.read(context),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: TodaySection(now: AppScope.read(context).now()),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -167,180 +205,368 @@ class _FeedScreenState extends State<FeedScreen> {
     final app = AppScope.of(context);
     final now = app.now();
     final list = _ideasFor(_filter);
-    final start = _filter is AllIdeas
-        ? app.data.settings.lastPage.clamp(0, ideas.length - 1)
-        : 0;
-    return NotificationListener<ScrollEndNotification>(
-      onNotification: (_) {
-        _rememberPosition();
-        return false;
-      },
-      child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(child: NextClassHeader(now: now)),
-          SliverToBoxAdapter(child: TodaySection(now: now)),
-          if (_filter is! AllIdeas)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-                child: Row(
-                  children: [
-                    Expanded(
+    final all = _filter is AllIdeas;
+    return Column(
+      children: [
+        NextClassBar(now: now, onToday: _openToday, onFilter: _chooseFilter),
+        if (!all)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 8, 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Showing: $_filterLabel',
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => _setFilter(const AllIdeas()),
+                  child: const Text('Show all'),
+                ),
+              ],
+            ),
+          ),
+        Expanded(
+          child: list.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Center(
+                    child: Text(
+                      _filter is SavedIdeas
+                          ? 'No saved ideas yet. Tap the bookmark on an idea.'
+                          : 'No ideas here.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
+                )
+              : PageView.builder(
+                  key: ValueKey(_filter.runtimeType.toString() + _filterLabel),
+                  controller: _pages,
+                  scrollDirection: Axis.vertical,
+                  // The whole feed starts again after the last idea.
+                  itemCount: all ? null : list.length,
+                  onPageChanged: (index) {
+                    if (!all) return;
+                    final entry = feedEntryAt(list, _start, index);
+                    if (entry.idea != null) app.setLastPage(entry.position);
+                  },
+                  itemBuilder: (context, index) {
+                    final entry = all
+                        ? feedEntryAt(list, _start, index)
+                        : FeedEntry.idea(list[index], index);
+                    return entry.idea != null
+                        ? IdeaSlide(
+                            idea: entry.idea!,
+                            onLongPress: _chooseFilter,
+                          )
+                        : QuoteSlide(quote: entry.quote!);
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A short Sun bar: the next class, today's count, and the filter.
+class NextClassBar extends StatelessWidget {
+  const NextClassBar({
+    super.key,
+    required this.now,
+    required this.onToday,
+    required this.onFilter,
+  });
+
+  final DateTime now;
+  final VoidCallback onToday;
+  final VoidCallback onFilter;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final text = nextClassText(app.timetable, now);
+    final done = doneCount(app.timetable, app.data.ticks, now);
+    final theme = Theme.of(context).textTheme;
+    const ink = TeachHopeColors.ink;
+    return RoundHeader(
+      color: TeachHopeColors.sun,
+      padding: const EdgeInsets.fromLTRB(20, 12, 12, 16),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              container: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    text.kicker,
+                    style: theme.labelLarge?.copyWith(color: ink, fontSize: 15),
+                  ),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      text.name,
+                      maxLines: 1,
+                      style: theme.headlineSmall?.copyWith(color: ink),
+                    ),
+                  ),
+                  Text(
+                    text.detail,
+                    style: theme.bodySmall?.copyWith(color: ink, fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Semantics(
+            button: true,
+            label: 'Today, ${done.label}',
+            excludeSemantics: true,
+            child: Material(
+              color: TeachHopeColors.white,
+              shape: const StadiumBorder(),
+              child: InkWell(
+                customBorder: const StadiumBorder(),
+                onTap: onToday,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: Center(
+                      widthFactor: 1,
                       child: Text(
-                        'Showing: $_filterLabel',
-                        style: Theme.of(context).textTheme.labelLarge,
+                        done.total == 0
+                            ? 'Today'
+                            : 'Today ${done.done}/${done.total}',
+                        style: theme.labelLarge?.copyWith(
+                          color: ink,
+                          fontSize: 15,
+                        ),
                       ),
                     ),
-                    TextButton(
-                      onPressed: () =>
-                          setState(() => _filter = const AllIdeas()),
-                      child: const Text('Show all'),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
-          if (list.isEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  _filter is SavedIdeas
-                      ? 'No saved ideas yet. Open an idea and tap the bookmark.'
-                      : 'No ideas here.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 32, 16, 32),
-              sliver: SliverList.builder(
-                // After the last idea the feed starts again, so it has no end.
-                itemCount: _filter is AllIdeas ? null : list.length,
-                itemBuilder: (context, index) {
-                  final entry = _filter is AllIdeas
-                      ? feedEntryAt(list, start, index)
-                      : FeedEntry.idea(list[index], index);
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 32),
-                    child: entry.idea != null
-                        ? _TrackedCard(
-                            position: entry.position,
-                            registry: _visible,
-                            child: IdeaCard(
-                              idea: entry.idea!,
-                              onLongPress: _chooseFilter,
-                            ),
-                          )
-                        : QuoteCard(quote: entry.quote!),
-                  );
-                },
-              ),
-            ),
+          ),
+          const SizedBox(width: 6),
+          RoundIconButton(
+            icon: THIcon.more,
+            label: 'Choose which ideas to show',
+            onPressed: onFilter,
+          ),
         ],
       ),
     );
   }
 }
 
-class _TrackedCard extends StatefulWidget {
-  const _TrackedCard({
-    required this.position,
-    required this.registry,
-    required this.child,
-  });
+/// One idea filling the screen: picture, idea, and Save and Tried on the
+/// side. "Read the passage" opens the longer reading.
+class IdeaSlide extends StatelessWidget {
+  const IdeaSlide({super.key, required this.idea, this.onLongPress});
 
-  final int position;
-  final Map<int, GlobalKey> registry;
-  final Widget child;
+  final Idea idea;
+  final VoidCallback? onLongPress;
 
-  @override
-  State<_TrackedCard> createState() => _TrackedCardState();
-}
-
-class _TrackedCardState extends State<_TrackedCard> {
-  final GlobalKey _key = GlobalKey();
-
-  @override
-  void initState() {
-    super.initState();
-    widget.registry[widget.position] = _key;
-  }
-
-  @override
-  void dispose() {
-    if (widget.registry[widget.position] == _key) {
-      widget.registry.remove(widget.position);
-    }
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      KeyedSubtree(key: _key, child: widget.child);
-}
-
-/// The Sun header with the next class.
-class NextClassHeader extends StatelessWidget {
-  const NextClassHeader({super.key, required this.now});
-
-  final DateTime now;
+  void _open(BuildContext context) => Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => IdeaScreen(idea: idea)));
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final text = nextClassText(app.timetable, now);
     final theme = Theme.of(context).textTheme;
-    const ink = TeachHopeColors.ink;
-    return RoundHeader(
-      color: TeachHopeColors.sun,
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-      child: Stack(
+    final saved = app.isSaved(idea);
+    final triedToday = app.triedOn(idea) == dateKey(app.now());
+    return GestureDetector(
+      onLongPress: onLongPress,
+      behavior: HitTestBehavior.opaque,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final pictureHeight = (box.maxHeight * 0.42).clamp(
+            140.0,
+            (box.maxWidth - 32) * Kit.height / Kit.width,
+          );
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: pictureHeight,
+                  child: Center(
+                    child: AspectRatio(
+                      aspectRatio: Kit.width / Kit.height,
+                      child: GestureDetector(
+                        onTap: () => _open(context),
+                        child: IdeaPicture(idea: idea),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          physics: const NeverScrollableScrollPhysics(),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CategoryChip(category: idea.category),
+                              const SizedBox(height: 10),
+                              Text(
+                                idea.title,
+                                style: theme.displaySmall?.copyWith(
+                                  fontSize: 30,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                idea.tryLine,
+                                style: theme.bodyLarge?.copyWith(fontSize: 18),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                idea.source,
+                                style: theme.bodySmall?.copyWith(
+                                  color: TeachHopeColors.mutedInk,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.topCenter,
+                        child: Column(
+                          children: [
+                            SlideAction(
+                              icon: saved
+                                  ? THIcon.bookmarkFilled
+                                  : THIcon.bookmark,
+                              label: saved ? 'Saved' : 'Save',
+                              on: saved,
+                              semantics: saved
+                                  ? 'Saved. Tap to unsave'
+                                  : 'Save idea',
+                              onPressed: () => app.toggleSaved(idea),
+                            ),
+                            const SizedBox(height: 14),
+                            SlideAction(
+                              icon: THIcon.check,
+                              label: 'Tried',
+                              on: triedToday,
+                              semantics: triedToday
+                                  ? 'Tried today'
+                                  : 'Mark as tried today',
+                              onPressed: () async {
+                                await app.markTried(idea);
+                                if (context.mounted) {
+                                  showNote(context, 'Marked as tried today.');
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                PillButton(
+                  label: 'Read the passage',
+                  onPressed: () => _open(context),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The category name in a small outlined pill.
+class CategoryChip extends StatelessWidget {
+  const CategoryChip({super.key, required this.category});
+
+  final IdeaCategory category;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: TeachHopeColors.pictureBackground(category),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        category.label,
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: TeachHopeColors.ink, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+/// A round side button with a label under it.
+class SlideAction extends StatelessWidget {
+  const SlideAction({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.on,
+    required this.semantics,
+    required this.onPressed,
+  });
+
+  final THIcon icon;
+  final String label;
+  final bool on;
+  final String semantics;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: semantics,
+      excludeSemantics: true,
+      child: Column(
         children: [
-          const Positioned(
-            right: -8,
-            top: 8,
-            width: 140,
-            height: 140,
-            child: ExcludeSemantics(
-              child: CustomPaint(
-                painter: BookSunPainter(
-                  book: TeachHopeColors.plum,
-                  sun: TeachHopeColors.coral,
+          Material(
+            color: on ? TeachHopeColors.plum : TeachHopeColors.mist,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onPressed,
+              child: SizedBox.square(
+                dimension: 52,
+                child: Center(
+                  child: THIconView(
+                    icon,
+                    color: on ? TeachHopeColors.sun : TeachHopeColors.ink,
+                  ),
                 ),
               ),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                weekdayName(now.weekday),
-                style: theme.labelLarge?.copyWith(color: ink),
-              ),
-              const SizedBox(height: 96),
-              Text(
-                text.kicker,
-                style: theme.labelLarge?.copyWith(color: ink, fontSize: 17),
-              ),
-              const SizedBox(height: 6),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  text.name,
-                  maxLines: 1,
-                  style: theme.displayLarge?.copyWith(color: ink),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                text.detail,
-                style: theme.labelLarge?.copyWith(color: ink, fontSize: 18),
-              ),
-            ],
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: TeachHopeColors.mutedInk,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
@@ -482,50 +708,9 @@ class _TodayRow extends StatelessWidget {
   }
 }
 
-/// An idea in the feed: picture, title, Try line and source.
-class IdeaCard extends StatelessWidget {
-  const IdeaCard({super.key, required this.idea, this.onLongPress});
-
-  final Idea idea;
-  final VoidCallback? onLongPress;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context).textTheme;
-    return InkWell(
-      borderRadius: BorderRadius.circular(TeachHopeDesign.sheetRadius),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => IdeaScreen(idea: idea))),
-      onLongPress: onLongPress,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          IdeaPicture(idea: idea),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
-            child: Text(idea.title, style: theme.headlineSmall),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(idea.tryLine, style: theme.bodyLarge),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
-            child: Text(
-              idea.source,
-              style: theme.bodySmall?.copyWith(color: TeachHopeColors.mutedInk),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A quote on Plum, with a quiet picture of stacked books below.
-class QuoteCard extends StatelessWidget {
-  const QuoteCard({super.key, required this.quote});
+/// A quote filling the screen on Plum, with stacked books below.
+class QuoteSlide extends StatelessWidget {
+  const QuoteSlide({super.key, required this.quote});
 
   final Quote quote;
 
@@ -533,13 +718,15 @@ class QuoteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     return Container(
+      margin: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(
         color: TeachHopeColors.plum,
         borderRadius: BorderRadius.circular(TeachHopeDesign.sheetRadius),
       ),
-      padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
+      padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             '\u201C${quote.text}\u201D',

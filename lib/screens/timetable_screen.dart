@@ -311,6 +311,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                                     ? TeachHopeColors.white
                                     : TeachHopeColors.ink,
                                 textStyle: const TextStyle(
+                                  fontFamily: TeachHopeFonts.body,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_theme.dart';
 import '../theme/colors.dart';
 import 'feed_screen.dart';
 import 'timetable_screen.dart';
@@ -59,6 +60,7 @@ class _HomeShellState extends State<HomeShell> {
                 ? TeachHopeColors.white
                 : TeachHopeColors.ink,
             textStyle: const TextStyle(
+              fontFamily: TeachHopeFonts.body,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
