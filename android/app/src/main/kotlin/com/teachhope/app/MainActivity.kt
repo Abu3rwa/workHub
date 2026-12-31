@@ -43,6 +43,10 @@ class MainActivity : FlutterActivity() {
                         open(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                         result.success(null)
                     }
+                    "updateWidget" -> {
+                        NextClassWidget.save(applicationContext, call.arguments as? String ?: "")
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }

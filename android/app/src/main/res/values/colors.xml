@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="milk_sky">#BFE6F2</color>
-    <color name="night">#0B2730</color>
+    <!-- Class Day colors (lib/theme/colors.dart). -->
+    <color name="sun">#FFC22E</color>
+    <color name="plum">#2B1A66</color>
+    <color name="plum_deep">#1C0F49</color>
 </resources>

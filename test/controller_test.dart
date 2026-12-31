@@ -18,6 +18,7 @@ void main() {
     final (c, r) = await makeController();
     expect(c.data.settings.feedOrder, hasLength(ideas.length));
     expect(r.rebuilds, 1);
+    expect((c.widget as FakeWidgetBridge).sent, hasLength(1));
   });
 
   test('an edited class survives closing and opening the app', () async {
@@ -30,6 +31,7 @@ void main() {
       storage: await Storage.open(),
       reminders: FakeReminders(),
       clock: wednesdayNoon,
+      widget: FakeWidgetBridge(),
     );
     await again.load();
     final saved = again.classAt(DateTime.wednesday, 3)!;

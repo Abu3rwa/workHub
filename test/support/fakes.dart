@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:teachhope/models/timetable.dart';
 import 'package:teachhope/services/app_controller.dart';
+import 'package:teachhope/services/home_widget.dart';
 import 'package:teachhope/services/reminders.dart';
 import 'package:teachhope/services/storage.dart';
 
@@ -43,6 +44,18 @@ class FakeReminders implements ReminderScheduler {
   Future<void> openNotificationSettings() async {}
 }
 
+/// Records the weeks sent to the home screen widget.
+class FakeWidgetBridge extends HomeWidgetBridge {
+  FakeWidgetBridge();
+
+  final List<String> sent = [];
+
+  @override
+  Future<void> update(Timetable timetable) async {
+    sent.add(encodeWeekForWidget(timetable));
+  }
+}
+
 /// Wednesday 6 January 2027, 12:20: between Wednesday's P3 ELA and P6 ELA.
 DateTime wednesdayNoon() => DateTime(2027, 1, 6, 12, 20);
 
@@ -58,6 +71,7 @@ Future<(AppController, FakeReminders)> makeController({
     reminders: reminders,
     clock: clock ?? wednesdayNoon,
     random: Random(7),
+    widget: FakeWidgetBridge(),
   );
   await controller.load();
   return (controller, reminders);

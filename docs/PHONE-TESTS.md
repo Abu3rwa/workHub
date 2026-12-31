@@ -21,4 +21,9 @@ The tests check the logic. These need the real app on an Android phone.
 12. Large text (Settings > Display > Font size, largest): nothing is cut off.
 13. Dark mode: text is readable on every screen.
 
-Phase 7 adds: icon, splash, home screen widget.
+## Phase 7
+14. The app icon on the home screen is the plum book with the coral sun on yellow, also as a round or themed icon.
+15. Opening the app shows the yellow splash with the book and sun, then the feed.
+16. Add the "TeachHope next class" widget: it shows the class on now or next, and changes by itself when a class starts or ends.
+17. Tapping the widget opens the app. Editing a class in the app updates the widget.
+18. Swipe up through the feed: one idea per screen, a quote after every 20 ideas. "Read the passage" opens the reading with highlights.

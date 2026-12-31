@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Plain Milk sky while the app starts. The book-and-sun splash comes in Phase 7. -->
+<!-- Splash before Android 12: Sun yellow with the book and rising sun. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/milk_sky" />
+    <item android:drawable="@color/sun" />
+    <item
+        android:width="180dp"
+        android:height="180dp"
+        android:drawable="@drawable/ic_launcher_foreground"
+        android:gravity="center" />
 </layer-list>

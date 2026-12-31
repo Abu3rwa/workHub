@@ -11,6 +11,7 @@ import '../models/class_slot.dart';
 import '../models/idea.dart';
 import '../models/timetable.dart';
 import 'feed_order.dart';
+import 'home_widget.dart';
 import 'reminders.dart';
 import 'schedule.dart';
 import 'storage.dart';
@@ -23,11 +24,15 @@ class AppController extends ChangeNotifier {
     required this.reminders,
     DateTime Function()? clock,
     Random? random,
+    this.widget = const HomeWidgetBridge(),
   }) : now = clock ?? DateTime.now,
        _random = random ?? Random();
 
   final Storage storage;
   final ReminderScheduler reminders;
+
+  /// The Android home screen widget, sent the week whenever it changes.
+  final HomeWidgetBridge widget;
 
   /// The current local time. Tests pass a fixed clock.
   final DateTime Function() now;
@@ -70,6 +75,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> _rebuildReminders() async {
+    await widget.update(_data.timetable);
     try {
       await reminders.rebuild(
         _data.timetable,

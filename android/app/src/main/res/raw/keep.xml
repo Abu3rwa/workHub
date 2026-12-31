@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Resource shrinking can't see icons named in Dart, so keep them. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_teachhope" />
+    tools:keep="@drawable/ic_stat_teachhope,@layout/next_class_widget,@drawable/widget_background" />
