@@ -5,10 +5,24 @@ import 'package:teachhope/models/idea_category.dart';
 import 'package:teachhope/theme/app_theme.dart';
 import 'package:teachhope/theme/colors.dart';
 
+import 'support/fakes.dart';
+
 void main() {
-  testWidgets('shows the TeachHope name', (tester) async {
-    await tester.pumpWidget(const TeachHopeApp());
-    expect(find.text('TeachHope'), findsOneWidget);
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('first run asks about notifications, then shows the feed', (
+    tester,
+  ) async {
+    final (controller, reminders) = await makeController();
+    await tester.pumpWidget(TeachHopeApp(controller: controller));
+    await tester.pumpAndSettle();
+    expect(find.text('Class reminders'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(reminders.permissionAsked, isFalse);
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Feed'), findsOneWidget);
+    expect(find.text('Timetable'), findsOneWidget);
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.title, 'TeachHope');
   });

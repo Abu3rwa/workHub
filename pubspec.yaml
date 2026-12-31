@@ -1,16 +1,20 @@
 name: teachhope
 description: "TeachHope: an offline teaching-ideas feed, timetable and class reminders for one teacher."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.4
 
 dependencies:
+  file_picker: ^13.6.3
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  flutter_timezone: ^5.1.1
   material_ui: ^1.1.0
   shared_preferences: ^2.5.6
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
