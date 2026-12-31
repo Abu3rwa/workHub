@@ -2,16 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:teachhope/data/ideas.dart';
 import 'package:teachhope/data/quotes.dart';
 import 'package:teachhope/data/starting_timetable.dart';
+import 'package:teachhope/models/idea_category.dart';
 
 void main() {
   group('ideas', () {
-    test(
-      'there are exactly 100 ideas',
-      () => expect(ideas, hasLength(expectedIdeaCount)),
-      skip:
-          'Waiting for ideas 15 to 100: the pasted brief stops at idea 15. '
-          'Phase 2 is not done until this test runs and passes.',
-    );
+    test('there are exactly 100 ideas', () {
+      expect(ideas, hasLength(expectedIdeaCount));
+    });
+
+    test('every category has at least 12 ideas', () {
+      for (final category in IdeaCategory.values) {
+        expect(
+          ideas.where((i) => i.category == category).length,
+          greaterThanOrEqualTo(12),
+          reason: category.label,
+        );
+      }
+    });
 
     test('numbers run 1, 2, 3 ... with no gaps', () {
       expect(
@@ -52,11 +59,13 @@ void main() {
     });
   });
 
-  test(
-    'there are quotes for the quote pages',
-    () => expect(quotes, isNotEmpty),
-    skip: 'Waiting for section 11: the pasted brief stops before the quotes.',
-  );
+  test('there is a quote for every 20 ideas, each with text and author', () {
+    expect(quotes.length, greaterThanOrEqualTo(expectedIdeaCount ~/ 20));
+    for (final quote in quotes) {
+      expect(quote.text.trim(), isNotEmpty);
+      expect(quote.author, matches(RegExp(r'^.+, (19|20)\d\d$')));
+    }
+  });
 
   group('starting timetable', () {
     final t = startingTimetable();
