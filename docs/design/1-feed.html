@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2B1A66}a:hover{color:#5A3FC0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1900px; box-sizing: border-box; background: #FFFFFF; color: #21143F; font-family: Figtree, sans-serif; display: flex; flex-direction: column">
+
+<header style="position: relative; overflow: hidden; background: #FFC22E; border-radius: 0 0 36px 36px; padding: 32px 20px 28px; height: 372px; box-sizing: border-box; display: flex; flex-direction: column">
+<svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; right: -58px; top: 34px; width: 290px; height: 290px; transform: rotate(14deg)">
+<path d="M30 70 Q18 96 24 122" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"></path>
+<path d="M12 78 Q4 98 8 118" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"></path>
+<circle cx="100" cy="166" r="17" fill="#FF6B4A"></circle>
+<path d="M100 183 A17 17 0 0 0 117 166 L100 166Z" fill="#D94A2C"></path>
+<circle cx="100" cy="27" r="13" fill="none" stroke="#2B1A66" stroke-width="8"></circle>
+<path d="M100 34 C62 34 50 72 50 108 C50 132 40 143 30 153 L170 153 C160 143 150 132 150 108 C150 72 138 34 100 34Z" fill="#2B1A66"></path>
+<path d="M112 35 C126 60 126 118 120 153 L170 153 C160 143 150 132 150 108 C150 74 139 38 112 35Z" fill="#1C0F49"></path>
+<path d="M70 66 C63 80 62 96 62 112" fill="none" stroke="#7B63D6" stroke-width="7" stroke-linecap="round"></path>
+<rect x="22" y="149" width="156" height="14" rx="7" fill="#FF6B4A"></rect>
+<path d="M118 149 H171 A7 7 0 0 1 171 163 H114Z" fill="#D94A2C"></path>
+</svg>
+<div style="position: relative; font-size: 16px; font-weight: 600">Wednesday</div>
+<div style="position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 17px; font-weight: 600">Next, in 25 min</div>
+<h1 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 800; font-size: 84px; line-height: 0.9; letter-spacing: -2px">ELA</h1>
+<div style="font-size: 18px; font-weight: 600; margin-top: 6px">Period 6, 12:45 – 13:35</div>
+</div>
+</header>
+
+<section style="padding: 24px 20px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 700; font-size: 24px">Today</h2>
+<div style="font-size: 15px; font-weight: 500; color: #5B5074">{{doneText}}</div>
+</div>
+<div style="margin-top: 8px; display: flex; flex-direction: column">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.done}}" style="all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 58px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #E9E5F2">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; border: 2.5px solid {{c.ring}}; background: {{c.fill}}">
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5 L6.6 12 L13 4.5" fill="none" stroke="#FFC22E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</span>
+<span style="flex: 1; font-size: 18px; font-weight: 600; color: {{c.ink}}; text-decoration: {{c.line}}">{{c.name}}</span>
+<span style="font-size: 16px; font-weight: 500; color: #5B5074">{{c.time}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 32px 16px 0; display: flex; flex-direction: column; gap: 32px">
+
+<a href="Read.dc.html" style="text-decoration: none; color: #21143F; display: block">
+<svg role="img" aria-label="A teacher and a student high-five at the classroom door" viewBox="0 0 358 260" style="display: block; width: 100%; border-radius: 28px">
+<rect width="358" height="260" fill="#FF8E70"></rect>
+<rect y="218" width="358" height="42" fill="#2B1A66"></rect>
+<rect x="58" y="24" width="132" height="194" fill="#FFFFFF"></rect>
+<rect x="68" y="34" width="112" height="184" fill="#FFE08A"></rect>
+<path d="M68 218 L68 150 L180 90 L180 218Z" fill="#FFD25C"></path>
+<path d="M190 24 L238 40 L238 232 L190 218Z" fill="#D94A2C"></path>
+<circle cx="229" cy="136" r="5" fill="#FFC22E"></circle>
+<rect x="270" y="46" width="66" height="48" rx="4" fill="#FFFFFF"></rect>
+<path d="M280 60 H324 M280 70 H314 M280 80 H320" stroke="#2B1A66" stroke-width="4" stroke-linecap="round"></path>
+<rect x="100" y="188" width="12" height="38" rx="5" fill="#2B1A66"></rect><rect x="118" y="188" width="12" height="38" rx="5" fill="#2B1A66"></rect>
+<rect x="80" y="144" width="22" height="44" rx="10" fill="#D94A2C"></rect>
+<path d="M93 194 L97 150 Q98 139 110 139 L120 139 Q132 139 133 150 L137 194Z" fill="#3FA7E8"></path>
+<path d="M128 151 L144 134 L150 115" fill="none" stroke="#3FA7E8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="151" cy="106" r="7" fill="#B9764A"></circle>
+<circle cx="115" cy="121" r="16" fill="#B9764A"></circle>
+<path d="M99 122 Q97 102 115 102 Q133 102 131 116 Q117 118 110 111 Q106 120 99 122Z" fill="#21143F"></path>
+<rect x="207" y="166" width="15" height="64" rx="6" fill="#21143F"></rect><rect x="228" y="166" width="15" height="64" rx="6" fill="#21143F"></rect>
+<path d="M198 176 L203 104 Q205 90 220 90 L231 90 Q246 90 247 104 L252 176Z" fill="#FFC22E"></path>
+<path d="M232 90 Q246 91 247 104 L252 176 L234 176Z" fill="#EBA50F"></path>
+<path d="M211 106 L186 126 L168 111" fill="none" stroke="#FFC22E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="163" cy="105" r="8" fill="#7A4729"></circle>
+<circle cx="225" cy="69" r="19" fill="#7A4729"></circle>
+<path d="M207 66 Q206 46 226 46 Q246 47 244 70 Q240 74 238 64 Q222 64 214 57 Q212 64 207 66Z" fill="#21143F"></path>
+<path d="M157 88 V76 M145 92 L137 83 M169 91 L176 81" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path>
+</svg>
+<h2 style="margin: 16px 4px 4px; font-family: Gabarito, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">Greet at the door</h2>
+<p style="margin: 0 4px; font-size: 17px; line-height: 1.45">Greet each student by name as they walk in.</p>
+<p style="margin: 6px 4px 0; font-size: 14px; color: #5B5074">Cook et al., 2018</p>
+</a>
+
+<figure style="margin: 0; background: #2B1A66; color: #FFFFFF; border-radius: 28px; padding: 28px 24px 0; overflow: hidden">
+<blockquote style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 29px; line-height: 1.16">“The most important single factor influencing learning is what the learner already knows.”</blockquote>
+<figcaption style="margin-top: 14px; font-size: 15px; color: #D9CFFF">David Ausubel, 1968</figcaption>
+<svg aria-hidden="true" viewBox="0 0 310 112" style="display: block; width: 100%; margin-top: 18px">
+<rect x="40" y="82" width="230" height="30" rx="5" fill="#FF6B4A"></rect><rect x="40" y="88" width="216" height="18" fill="#FFFFFF"></rect><rect x="40" y="82" width="20" height="30" rx="5" fill="#D94A2C"></rect>
+<rect x="64" y="54" width="190" height="28" rx="5" fill="#3FA7E8"></rect><rect x="78" y="60" width="176" height="16" fill="#FFFFFF"></rect><rect x="238" y="54" width="18" height="28" rx="5" fill="#1F7FBC"></rect>
+<rect x="52" y="28" width="168" height="26" rx="5" fill="#FFC22E"></rect><rect x="52" y="34" width="154" height="14" fill="#FFFFFF"></rect><rect x="52" y="28" width="18" height="26" rx="5" fill="#EBA50F"></rect>
+<circle cx="146" cy="14" r="14" fill="#FF6B4A"></circle><path d="M146 28 A14 14 0 0 0 160 14 A14 14 0 0 0 152 1 Q156 16 146 28Z" fill="#D94A2C"></path><path d="M146 2 Q148 -4 154 -4" stroke="#8BCB6B" stroke-width="4" fill="none"></path>
+</svg>
+</figure>
+
+<article>
+<svg role="img" aria-label="Three students raise their hands" viewBox="0 0 358 240" style="display: block; width: 100%; border-radius: 28px">
+<rect width="358" height="240" fill="#A9DBFA"></rect>
+<circle cx="179" cy="250" r="150" fill="#D3EEFF"></circle>
+<sc-for list="{{arms}}" as="a" hint-placeholder-count="3">
+<g transform="{{a.t}}">
+<rect x="-13" y="44" width="26" height="90" fill="{{a.skin}}"></rect>
+<path d="M-15 8 V-22 M-5 4 V-32 M6 4 V-31 M16 8 V-21" stroke="{{a.skin}}" stroke-width="9" stroke-linecap="round"></path>
+<path d="M-17 34 L-31 16" stroke="{{a.skin}}" stroke-width="10" stroke-linecap="round"></path>
+<rect x="-20" y="2" width="41" height="48" rx="16" fill="{{a.skin}}"></rect>
+<rect x="-22" y="92" width="44" height="160" rx="8" fill="{{a.sleeve}}"></rect>
+<rect x="4" y="92" width="18" height="160" rx="8" fill="{{a.shade}}"></rect>
+</g>
+</sc-for>
+</svg>
+<h2 style="margin: 16px 4px 4px; font-family: Gabarito, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">Wait three seconds</h2>
+<p style="margin: 0 4px; font-size: 17px; line-height: 1.45">Ask, then count to three before you call a name.</p>
+<p style="margin: 6px 4px 0; font-size: 14px; color: #5B5074">Rowe, 1986</p>
+</article>
+
+</section>
+
+<nav aria-label="Main" style="margin-top: auto; background: #FFFFFF; border-top: 1px solid #E9E5F2; padding: 10px 20px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="Main.dc.html" aria-current="page" style="text-decoration: none; min-height: 48px; border-radius: 24px; background: #2B1A66; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Feed</a>
+<a href="Timetable.dc.html" style="text-decoration: none; min-height: 48px; border-radius: 24px; color: #21143F; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Timetable</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { done: { 3: true } }; }
+  renderVals() {
+    const done = this.state.done;
+    const items = [[3, 'ELA', '10:15'], [6, 'ELA', '12:45'], [7, 'Literacy', '13:35'], [8, 'Social Studies', '14:25']].map(([p, name, time]) => {
+      const d = !!done[p];
+      return { name, time, done: d, ring: d ? '#2B1A66' : '#8A7FA6', fill: d ? '#2B1A66' : '#FFFFFF', ink: d ? '#5B5074' : '#21143F', line: d ? 'line-through' : 'none',
+        toggle: () => this.setState({ done: { ...this.state.done, [p]: !this.state.done[p] } }) };
+    });
+    return { items, doneText: items.filter((c) => c.done).length + ' of 4 done',
+      arms: [
+        { t: 'translate(84 118) rotate(-7)', skin: '#B9764A', sleeve: '#FF6B4A', shade: '#D94A2C' },
+        { t: 'translate(274 126) rotate(8)', skin: '#E9B48C', sleeve: '#2B1A66', shade: '#1C0F49' },
+        { t: 'translate(180 62)', skin: '#7A4729', sleeve: '#FFC22E', shade: '#EBA50F' }
+      ] };
+  }
+}
+</script>
+</body>
+</html>

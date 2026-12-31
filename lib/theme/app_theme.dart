@@ -4,14 +4,19 @@ import 'colors.dart';
 
 /// Shared sizes and motion values from the design.
 abstract final class TeachHopeDesign {
+  static const double headerRadius = 36;
   static const double sheetRadius = 28;
   static const double rowRadius = 20;
+  static const double fieldRadius = 16;
   static const double minTouchTarget = 48;
   static const Duration motion = Duration(milliseconds: 350);
   static const Curve motionCurve = Curves.easeOutCubic;
 
-  static const double ideaTitleSize = 40;
-  static const double bodySize = 19;
+  static const double heroSize = 84;
+  static const double screenTitleSize = 44;
+  static const double ideaTitleSize = 28;
+  static const double sectionTitleSize = 24;
+  static const double bodySize = 17;
   static const double smallSize = 14;
 }
 
@@ -29,47 +34,61 @@ abstract final class TeachHopeTheme {
 
   static ThemeData _build(Brightness brightness) {
     final bool isDark = brightness == Brightness.dark;
-    final Color ink = isDark
-        ? TeachHopeColors.nightText
-        : TeachHopeColors.deepInk;
+    final Color ink = isDark ? TeachHopeColors.white : TeachHopeColors.ink;
     final Color surface = isDark
-        ? TeachHopeColors.night
+        ? TeachHopeColors.plumDeep
         : TeachHopeColors.white;
 
     final ColorScheme scheme = ColorScheme(
       brightness: brightness,
-      primary: TeachHopeColors.lagoon,
+      primary: TeachHopeColors.plum,
       onPrimary: TeachHopeColors.white,
-      secondary: TeachHopeColors.pomelo,
-      onSecondary: TeachHopeColors.deepInk,
-      tertiary: TeachHopeColors.pistachio,
-      onTertiary: TeachHopeColors.deepInk,
-      error: TeachHopeColors.pomelo,
-      onError: TeachHopeColors.deepInk,
+      secondary: TeachHopeColors.sun,
+      onSecondary: TeachHopeColors.ink,
+      tertiary: TeachHopeColors.sky,
+      onTertiary: TeachHopeColors.ink,
+      error: TeachHopeColors.danger,
+      onError: TeachHopeColors.white,
+      outline: TeachHopeColors.ring,
+      outlineVariant: TeachHopeColors.line,
       surface: surface,
       onSurface: ink,
     );
 
     final TextTheme text = TextTheme(
+      displayLarge: TextStyle(
+        fontFamily: TeachHopeFonts.heading,
+        fontWeight: FontWeight.w800,
+        fontSize: TeachHopeDesign.heroSize,
+        height: 0.9,
+        letterSpacing: -2,
+        color: ink,
+      ),
       displaySmall: TextStyle(
         fontFamily: TeachHopeFonts.heading,
         fontWeight: FontWeight.w800,
-        fontSize: TeachHopeDesign.ideaTitleSize,
-        height: 1.1,
+        fontSize: TeachHopeDesign.screenTitleSize,
+        height: 1,
         color: ink,
       ),
       headlineSmall: TextStyle(
         fontFamily: TeachHopeFonts.heading,
         fontWeight: FontWeight.w700,
-        fontSize: 26,
-        height: 1.2,
+        fontSize: TeachHopeDesign.ideaTitleSize,
+        height: 1.1,
+        color: ink,
+      ),
+      titleLarge: TextStyle(
+        fontFamily: TeachHopeFonts.heading,
+        fontWeight: FontWeight.w700,
+        fontSize: TeachHopeDesign.sectionTitleSize,
         color: ink,
       ),
       bodyLarge: TextStyle(
         fontFamily: TeachHopeFonts.body,
         fontWeight: FontWeight.w400,
         fontSize: TeachHopeDesign.bodySize,
-        height: 1.4,
+        height: 1.45,
         color: ink,
       ),
       labelLarge: TextStyle(

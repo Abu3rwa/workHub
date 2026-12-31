@@ -1,40 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../models/idea_category.dart';
+import '../theme/app_theme.dart';
 import '../theme/colors.dart';
 
 /// A quiet placeholder home screen until the feed arrives in Phase 4.
+/// It uses the Class Day header: Sun, with a rounded bottom edge.
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final bool dark = Theme.of(context).brightness == Brightness.dark;
-    final (Color from, Color to) = TeachHopeColors.gradientFor(
-      IdeaCategory.calmClassroom,
-      dark: dark,
-    );
     return Scaffold(
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [from, to],
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Text(
-                'TeachHope',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.displaySmall,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: TeachHopeColors.sun,
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(TeachHopeDesign.headerRadius),
+              ),
+            ),
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 48, 20, 28),
+                child: Text(
+                  'TeachHope',
+                  style: Theme.of(context).textTheme.displaySmall
+                      ?.copyWith(color: TeachHopeColors.ink),
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -27,6 +27,7 @@ key and add the four GitHub secrets.
 - `assets/fonts`: Gabarito and Figtree, cut down to Latin letters, with their
   SIL Open Font License files.
 - `docs/PROMPT.md`: the build brief this app follows.
+- `docs/DESIGN.md` and `docs/design/`: the Class Day design, which wins where it differs from the brief.
 
 ## Fonts
 

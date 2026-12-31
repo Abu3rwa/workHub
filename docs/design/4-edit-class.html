@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit class</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2B1A66}a:hover{color:#5A3FC0}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #FFFFFF; color: #21143F; font-family: Figtree, sans-serif; display: flex; flex-direction: column">
+<header style="background: #FFC22E; border-radius: 0 0 36px 36px; padding: 20px 20px 28px">
+<a href="Timetable.dc.html" aria-label="Back to timetable" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M13.5 4 L6.5 11 L13.5 18" fill="none" stroke="#21143F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<h1 style="margin: 20px 0 0; font-family: Gabarito, sans-serif; font-weight: 800; font-size: 44px; line-height: 1">Edit class</h1>
+<div style="margin-top: 8px; font-size: 18px; font-weight: 600">Wednesday, period 6</div>
+</header>
+<div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 20px">
+<div>
+<label for="cname" style="display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px">Class</label>
+<input id="cname" type="text" value="ELA" style="width: 100%; box-sizing: border-box; height: 56px; border: 2px solid #8A7FA6; border-radius: 16px; padding: 0 16px; font-family: Figtree, sans-serif; font-size: 18px; font-weight: 600; color: #21143F; background: #FFFFFF">
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div><label for="cfrom" style="display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px">Starts</label><input id="cfrom" type="text" inputmode="numeric" value="12:45" style="width: 100%; box-sizing: border-box; height: 56px; border: 2px solid #8A7FA6; border-radius: 16px; padding: 0 16px; font-family: Figtree, sans-serif; font-size: 18px; font-weight: 600; color: #21143F; background: #FFFFFF"></div>
+<div><label for="cto" style="display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px">Ends</label><input id="cto" type="text" inputmode="numeric" value="13:35" style="width: 100%; box-sizing: border-box; height: 56px; border: 2px solid #8A7FA6; border-radius: 16px; padding: 0 16px; font-family: Figtree, sans-serif; font-size: 18px; font-weight: 600; color: #21143F; background: #FFFFFF"></div>
+</div>
+<div>
+<h2 style="margin: 4px 0 4px; font-family: Gabarito, sans-serif; font-weight: 700; font-size: 24px">Reminders</h2>
+<sc-for list="{{reminders}}" as="r" hint-placeholder-count="2">
+<button type="button" role="switch" aria-checked="{{r.on}}" onClick="{{r.flip}}" style="all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E9E5F2">
+<span style="flex: 1"><span style="display: block; font-size: 18px; font-weight: 600">{{r.title}}</span><span style="display: block; font-size: 15px; color: #5B5074">{{r.at}}</span></span>
+<span style="flex: none; width: 56px; height: 32px; border-radius: 16px; box-sizing: border-box; padding: 4px; display: flex; justify-content: {{r.side}}; background: {{r.bg}}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF"></span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: auto; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<a href="Timetable.dc.html" style="min-height: 56px; border-radius: 28px; background: #2B1A66; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">Save class</a>
+<a href="Timetable.dc.html" style="min-height: 48px; color: #B3301A; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Remove class</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { start: true, end: true }; }
+  renderVals() {
+    const make = (key, title, at) => { const on = this.state[key]; return { title, at, on, side: on ? 'flex-end' : 'flex-start', bg: on ? '#2B1A66' : '#8A7FA6', flip: () => this.setState({ [key]: !this.state[key] }) }; };
+    return { reminders: [make('start', '5 minutes before class', 'Rings at 12:40'), make('end', '5 minutes before the end', 'Rings at 13:30')] };
+  }
+}
+</script>
+</body>
+</html>

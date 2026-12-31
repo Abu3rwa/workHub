@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home screen widget</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; background: #A9DBFA; color: #21143F; font-family: Figtree, sans-serif; padding: 72px 16px 0">
+<svg aria-hidden="true" viewBox="0 0 390 300" style="position: absolute; left: 0; bottom: 0; width: 390px; height: 300px">
+<circle cx="300" cy="70" r="44" fill="#FFC22E"></circle>
+<path d="M0 150 Q100 70 210 130 T390 110 V300 H0Z" fill="#7CC4F0"></path>
+<path d="M0 210 Q130 140 250 200 T390 180 V300 H0Z" fill="#3FA7E8"></path>
+<path d="M0 262 Q150 210 390 254 V300 H0Z" fill="#2B1A66"></path>
+</svg>
+<section style="position: relative; background: #FFFFFF; border-radius: 30px; overflow: hidden">
+<div style="background: #FFC22E; padding: 18px 20px 16px; display: flex; justify-content: space-between; align-items: flex-end">
+<div><div style="font-size: 15px; font-weight: 600">Next, in 25 min</div><h1 style="margin: 4px 0 0; font-family: Gabarito, sans-serif; font-weight: 800; font-size: 52px; line-height: 0.9">ELA</h1></div>
+<div style="text-align: right; font-size: 16px; font-weight: 600; line-height: 1.35">Period 6<br>12:45</div>
+</div>
+<div style="padding: 4px 20px">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.done}}" style="all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 50px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E9E5F2">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; border: 2.5px solid {{c.ring}}; background: {{c.fill}}"><sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5 L6.6 12 L13 4.5" fill="none" stroke="#FFC22E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
+<span style="flex: 1; font-size: 17px; font-weight: 600; color: {{c.ink}}">{{c.name}}</span>
+<span style="font-size: 15px; font-weight: 500; color: #5B5074">{{c.time}}</span>
+</button>
+</sc-for>
+</div>
+<div style="padding: 14px 20px 18px"><h2 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 700; font-size: 19px">Wait three seconds</h2><p style="margin: 3px 0 0; font-size: 15px; line-height: 1.4">Ask, then count to three before you call a name.</p></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { done: { 3: true } }; }
+  renderVals() {
+    return { items: [[3, 'ELA', '10:15'], [6, 'ELA', '12:45'], [7, 'Literacy', '13:35'], [8, 'Social Studies', '14:25']].map(([p, name, time]) => {
+      const d = !!this.state.done[p];
+      return { name, time, done: d, ring: d ? '#2B1A66' : '#8A7FA6', fill: d ? '#2B1A66' : '#FFFFFF', ink: d ? '#5B5074' : '#21143F', toggle: () => this.setState({ done: { ...this.state.done, [p]: !this.state.done[p] } }) };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

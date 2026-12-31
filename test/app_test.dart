@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:teachhope/app.dart';
 import 'package:teachhope/models/idea_category.dart';
+import 'package:teachhope/theme/app_theme.dart';
 import 'package:teachhope/theme/colors.dart';
 
 void main() {
@@ -12,18 +13,26 @@ void main() {
     expect(app.title, 'TeachHope');
   });
 
-  test('every category has a gradient in both themes', () {
-    for (final category in IdeaCategory.values) {
-      final light = TeachHopeColors.gradientFor(category, dark: false);
-      final dark = TeachHopeColors.gradientFor(category, dark: true);
-      expect(light.$1, isNot(dark.$1));
-      expect(dark.$1, TeachHopeColors.toDark(light.$1));
-    }
+  test('the theme uses the Class Day colors', () {
+    final light = TeachHopeTheme.light().colorScheme;
+    expect(light.primary, TeachHopeColors.plum);
+    expect(light.secondary, TeachHopeColors.sun);
+    expect(light.onSurface, TeachHopeColors.ink);
+    expect(TeachHopeTheme.dark().colorScheme.surface, TeachHopeColors.plumDeep);
   });
 
-  test('dark colors are mixed 70% toward Night', () {
-    final mixed = TeachHopeColors.toDark(TeachHopeColors.white);
-    // 0.3 * 255 + 0.7 * 0x0B = 84.2 -> 84
-    expect((mixed.r * 255).round(), 84);
+  test('every category has its own picture background', () {
+    final colors = IdeaCategory.values
+        .map(TeachHopeColors.pictureBackground)
+        .toSet();
+    expect(colors, hasLength(IdeaCategory.values.length));
+  });
+
+  test('timetable rows are colored by subject', () {
+    expect(TeachHopeColors.forSubject('ELA'), TeachHopeColors.sun);
+    expect(TeachHopeColors.forSubject('Literacy'), TeachHopeColors.peach);
+    expect(TeachHopeColors.forSubject('Social Studies'), TeachHopeColors.sky);
+    expect(TeachHopeColors.forSubject('Homeroom'), TeachHopeColors.lavender);
+    expect(TeachHopeColors.forSubject('CT Meeting'), TeachHopeColors.mist);
   });
 }

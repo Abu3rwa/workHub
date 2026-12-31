@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timetable</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2B1A66}a:hover{color:#5A3FC0}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #FFFFFF; color: #21143F; font-family: Figtree, sans-serif; display: flex; flex-direction: column">
+<header style="background: #A9DBFA; border-radius: 0 0 36px 36px; padding: 36px 16px 20px">
+<h1 style="margin: 0 4px; font-family: Gabarito, sans-serif; font-weight: 800; font-size: 44px; line-height: 1">Timetable</h1>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="border: 0; cursor: pointer; font-family: Figtree, sans-serif; height: 48px; padding: 0; border-radius: 24px; font-size: 15px; font-weight: 600; background: {{d.bg}}; color: {{d.fg}}">{{d.name}}</button>
+</sc-for>
+</div>
+</header>
+<div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<a href="EditClass.dc.html" style="text-decoration: none; color: #21143F; min-height: 62px; box-sizing: border-box; border-radius: 20px; padding: 0 16px; background: {{r.bg}}; display: flex; align-items: center; gap: 14px">
+<span style="flex: none; width: 26px; font-family: Gabarito, sans-serif; font-weight: 800; font-size: 26px">{{r.p}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 18px; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 15px">{{r.time}}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="{{r.icon}}" fill="none" stroke="#21143F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</a>
+</sc-for>
+<sc-if value="{{off}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 60px 12px; text-align: center"><div style="font-family: Gabarito, sans-serif; font-weight: 700; font-size: 30px">Day off</div><p style="margin: 8px 0 24px; font-size: 17px; line-height: 1.45">No classes and no reminders. Your reading is in the feed.</p><a href="EditClass.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 24px; background: #FFC22E; color: #21143F; text-decoration: none; font-size: 16px; font-weight: 600">Add a class</a></div>
+</sc-if>
+</div>
+<nav aria-label="Main" style="margin-top: auto; background: #FFFFFF; border-top: 1px solid #E9E5F2; padding: 10px 20px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="Main.dc.html" style="text-decoration: none; min-height: 48px; border-radius: 24px; color: #21143F; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Feed</a>
+<a href="Timetable.dc.html" aria-current="page" style="text-decoration: none; min-height: 48px; border-radius: 24px; background: #2B1A66; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Timetable</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { day: 3 }; }
+  renderVals() {
+    const bells = ['8:30 – 9:25', '9:25 – 10:15', '10:15 – 11:05', '11:05 – 11:55', '11:55 – 12:45', '12:45 – 13:35', '13:35 – 14:25', '14:25 – 15:20'];
+    const week = {
+      0: { 1: 'CL Meeting', 4: 'Homeroom', 6: 'ELA', 7: 'Social Studies' },
+      1: { 1: 'Homeroom', 3: 'Literacy', 4: 'ELA', 7: 'Social Studies' },
+      2: { 1: 'Social Studies', 2: 'Literacy', 4: 'ELA', 6: 'ELA' },
+      3: { 3: 'ELA', 6: 'ELA', 7: 'Literacy', 8: 'Social Studies' },
+      4: { 1: 'ELA', 2: 'CT Meeting', 8: 'Homeroom' }
+    };
+    const color = { ELA: '#FFC22E', Literacy: '#FFA48C', 'Social Studies': '#A9DBFA', Homeroom: '#D9CFFF', 'CL Meeting': '#E3DEEE', 'CT Meeting': '#E3DEEE' };
+    const day = this.state.day, today = week[day];
+    return {
+      off: !today,
+      days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((name, i) => ({ name, on: i === day, bg: i === day ? '#2B1A66' : 'transparent', fg: i === day ? '#FFFFFF' : '#21143F', pick: () => this.setState({ day: i }) })),
+      rows: !today ? [] : bells.map((time, i) => { const name = today[i + 1]; return { p: i + 1, name: name || 'Free', time, bg: name ? color[name] : '#FFFFFF', icon: name ? 'M4 16 L5 12.5 L13.5 4 L16 6.5 L7.5 15 Z' : 'M10 4 V16 M4 10 H16' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
