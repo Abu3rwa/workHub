@@ -137,4 +137,5 @@ follow the prompt, drawn in Class Day's colors and shapes.
 - **Reading passage:** each idea has a short passage (lib/data/passages.dart). Key words are marked `**like this**` and shown on a Sun highlight; the main idea is marked `==like this==` and shown on Lavender. "Read the passage" opens it.
 - **Picture colors:** pictures 1 to 25 keep the Class Day colors. Pictures 26 to 100 use a calm night palette. The app's screens keep the Class Day colors.
 - **Icon and splash:** the plum open book with a coral sun rising, on Sun yellow (android/app/src/main/res/drawable/ic_launcher_foreground.xml). Older Android versions use PNGs made by test/tool/launcher_icons_test.dart.
-- **Home screen widget:** Sun yellow card with the class on now or next (NextClassWidget.kt). The app sends the week to it; the widget refreshes itself when a class starts or ends.
+- **Medium home screen widget:** Sun yellow card with the class on now or next (NextClassWidget.kt). The app sends the week to it; the widget refreshes itself when a class starts or ends.
+- **Large home screen widget:** always dark, in light mode too (`widget_large.xml`). Yellow NOW or NEXT pill, class name, minutes left and a bar, today's classes in one list, and the hour's idea. It refreshes every minute while a class is on.
