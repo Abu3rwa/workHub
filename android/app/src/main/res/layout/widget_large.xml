@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large TeachHope widget, always dark: the class on now or next, today's
+     classes in a list, and an idea. WidgetLogic.fit() picks sizes that fit, and
+     uses the sizes written here, so change both together. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_large_background"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_kicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/widget_large_pill"
+                android:maxLines="1"
+                android:paddingStart="11dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="11dp"
+                android:paddingBottom="5dp"
+                android:text="NEXT"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:textColor="@color/widget_large_on_accent"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/widget_count"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:textColor="@color/widget_large_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingTop="10dp"
+            android:text="ELA"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:textColor="@color/widget_large_text"
+            android:textSize="30sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="3dp">
+
+            <TextView
+                android:id="@+id/widget_detail"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Period 2, 09:25 – 10:15"
+                android:includeFontPadding="false"
+                android:textColor="@color/widget_large_muted"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/widget_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:maxLines="1"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:textColor="@color/widget_large_accent"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/widget_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="12dp"
+            android:importantForAccessibility="no"
+            android:max="100"
+            android:progressDrawable="@drawable/widget_large_bar"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_rows"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="8dp" />
+
+    <LinearLayout
+        android:id="@+id/widget_idea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/widget_large_idea"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/idea_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="@string/widget_idea_label"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:textColor="@color/widget_large_accent"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/idea_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:paddingTop="4dp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:textColor="@color/widget_large_text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/idea_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:paddingTop="4dp"
+            android:includeFontPadding="false"
+            android:textColor="@color/widget_large_idea_text"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

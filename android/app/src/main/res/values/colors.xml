@@ -14,4 +14,14 @@
     <color name="widget_tick_mark">#FFC22E</color>
     <color name="widget_idea_bg">#2B1A66</color>
     <color name="widget_idea_text">#FFFFFF</color>
+
+    <!-- Large home screen widget: always dark, so values-night has no copy. -->
+    <color name="widget_large_bg">#1C0F49</color>
+    <color name="widget_large_text">#FFFFFF</color>
+    <color name="widget_large_muted">#CFC4F2</color>
+    <color name="widget_large_accent">#FFC22E</color>
+    <color name="widget_large_on_accent">#21143F</color>
+    <color name="widget_large_raised">#45327F</color>
+    <color name="widget_large_idea_bg">#2F1D70</color>
+    <color name="widget_large_idea_text">#E4DCFF</color>
 </resources>

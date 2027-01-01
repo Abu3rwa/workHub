@@ -2,4 +2,5 @@
 <resources>
     <string name="widget_medium_description">Next class and today\'s ticks</string>
     <string name="widget_large_description">Next class, today\'s ticks and an idea</string>
+    <string name="widget_idea_label">Try this</string>
 </resources>

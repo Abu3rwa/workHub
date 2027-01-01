@@ -28,5 +28,7 @@ The tests check the logic. These need the real app on an Android phone.
 17. Tap a tick on the widget: the class is ticked without the app opening, and the app shows the same tick when opened. Tick in the app: the widget shows it too.
 18b. Tap a class on the widget: the app opens on Today. Tap the idea on the large widget: that idea opens.
 18c. On Friday or Saturday the widget shows an idea and its finding instead of classes.
-18d. Dark mode: the widget turns plum with yellow ticks.
+18d. Dark mode: the medium widget turns plum with yellow ticks. The large widget is always dark.
+18e. Large widget during a class: the minutes left and the yellow bar change every minute while the screen is on, and are right when you wake the phone.
+18f. Make the large widget taller and shorter: every class stays in one list, and nothing is cut off.
 18. Swipe up through the feed: one idea per screen, a quote after every 20 ideas. "Read the passage" opens the reading with highlights.
